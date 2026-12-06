@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Confession • Góc Tâm Sự</title>
+  <style>
+    :root {
+      --bg: #1e1f22;
+      --panel: #2b2d31;
+      --card: #313338;
+      --input: #1e1f22;
+      --text: #f2f3f5;
+      --muted: #949ba4;
+      --pink: #ff9ec4;
+      --blurple: #5865f2;
+      --green: #23a55a;
+      --red: #da373c;
+      --yellow: #fee75c;
+      --border: #3f4147;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff9ec4, #5865f2);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: var(--blurple);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--blurple);
+      color: #fff;
+      border-color: var(--blurple);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #dbdee1;
+    }
+
+    textarea, input[type="text"], input[type="url"] {
+      width: 100%;
+      background: var(--input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    textarea:focus, input:focus { border-color: var(--blurple); }
+    textarea { min-height: 130px; resize: vertical; }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      color: #fff;
+      transition: 0.15s;
+    }
+
+    .btn-primary { background: var(--blurple); }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); }
+    .btn-gray { background: #4e5058; }
+
+    /* Discord Embed Style Card */
+    .cfs-card {
+      background: var(--card);
+      border-left: 4px solid var(--pink);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .cfs-card.public { border-left-color: #7289da; }
+    .cfs-card.review { border-left-color: var(--yellow); }
+
+    .cfs-author {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .cfs-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cfs-content {
+      font-size: 14.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+
+    .cfs-img {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .cfs-footer {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .replies {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reply-item {
+      background: var(--panel);
+      border-left: 3px solid #d8b4fe;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+
+    .reply-item.pub { border-left-color: var(--green); }
+
+    .reply-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111214;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="avatar">🎄</div>
+        <div>
+          <h1>Christmas Confession <span class="badge">WEB</span></h1>
+          <p>Góc tâm sự ẩn danh • Kết nối trực tiếp với Discord</p>
+        </div>
+      </div>
+      <div style="font-size: 13px; color: var(--muted);">
+        Tổng số bài: <strong id="totalCount" style="color: #fff;">0</strong>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('send')">💌 Gửi Confession</button>
+      <button class="tab-btn" onclick="switchTab('feed')">📜 Bảng Tin (<span id="feedBadge">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab('review')">🕵️ Duyệt Bài (<span id="reviewBadge">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab('settings')">⚙️ Cài Đặt Discord</button>
+    </div>
+
+    <!-- TAB 1: GỬI CONFESSION -->
+    <div id="tab-send" class="box">
+      <label for="cfsContent">Nội dung confession của bạn</label>
+      <textarea id="cfsContent" maxlength="2000" placeholder="Nhập điều thầm kín bạn muốn chia sẻ..."></textarea>
+
+      <div class="row">
+        <label class="toggle-wrap">
+          <input type="checkbox" id="isAnon" checked onchange="toggleAuthorInput()" />
+          <span>Gửi ẩn danh (giống mặc định của bot)</span>
+        </label>
+        <span id="charCount" style="font-size: 12px; color: var(--muted);">0 / 2000</span>
+      </div>
+
+      <div id="authorWrap" class="hidden">
+        <label for="authorName">Tên hiển thị của bạn</label>
+        <input type="text" id="authorName" placeholder="Ví dụ: hung" maxlength="40" />
+      </div>
+
+      <label for="imgUrl">Link ảnh đính kèm (tùy chọn)</label>
+      <input type="url" id="imgUrl" placeholder="https://..." />
+
+      <button class="btn btn-primary" onclick="submitConfession()">🚀 Gửi Confession</button>
+    </div>
+
+    <!-- TAB 2: BẢNG TIN -->
+    <div id="tab-feed" class="box hidden">
+      <div id="feedList"></div>
+    </div>
+
+    <!-- TAB 3: DUYỆT BÀI -->
+    <div id="tab-review" class="box hidden">
+      <div id="reviewList"></div>
+    </div>
+
+    <!-- TAB 4: CÀI ĐẶT -->
+    <div id="tab-settings" class="box hidden">
+      <label class="toggle-wrap" style="margin-bottom: 14px;">
+        <input type="checkbox" id="requireReview" onchange="saveSettings()" />
+        <span>Bật chế độ duyệt bài trước khi đăng lên bảng tin (giống kênh duyệt)</span>
+      </label>
+
+      <label for="webhookUrl">Discord Webhook URL (tùy chọn — để bắn bài từ web thẳng vào kênh Discord)</label>
+      <input type="url" id="webhookUrl" placeholder="https://discord.com/api/webhooks/..." onchange="saveSettings()" />
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="saveSettings()">💾 Lưu cài đặt</button>
+        <button class="btn btn-red" onclick="clearAllData()">🗑️ Xóa dữ liệu test trên web</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_KEY = 'christmas_confession_web_v1';
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+      counter: 0,
+      feed: [],
+      pending: [],
+      settings: {
+        requireReview: false,
+        webhookUrl: ''
+      }
+    };
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function switchTab(name) {
+      ['send', 'feed', 'review', 'settings'].forEach((t) => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+        const order = ['send', 'feed', 'review', 'settings'];
+        btn.classList.toggle('active', order[idx] === name);
+      });
+    }
+
+    function toggleAuthorInput() {
+      const isAnon = document.getElementById('isAnon').checked;
+      document.getElementById('authorWrap').classList.toggle('hidden', isAnon);
+    }
+
+    document.getElementById('cfsContent').addEventListener('input', (e) => {
+      document.getElementById('charCount').textContent = `${e.target.value.length} / 2000`;
+    });
+
+    async function sendToDiscordWebhook(cfs) {
+      const url = state.settings.webhookUrl?.trim();
+      if (!url) return;
+
+      const embed = {
+        title: `💌 Confession #${cfs.id}`,
+        description: cfs.content,
+        color: cfs.isAnonymous ? 0xff9ec4 : 0x7289da,
+        author: { name: cfs.isAnonymous ? 'Người gửi ẩn danh' : cfs.authorName },
+        footer: { text: 'Gửi từ Christmas Confession Web' },
+        timestamp: new Date(cfs.createdAt).toISOString()
+      };
+
+      if (cfs.imageUrl) {
+        embed.image = { url: cfs.imageUrl };
+      }
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: 'Christmas Confession',
+            embeds: [embed]
+          })
+        });
+      } catch (err) {
+        console.warn('Webhook error:', err);
+      }
+    }
+
+    async function submitConfession() {
+      const content = document.getElementById('cfsContent').value.trim();
+      if (!content) {
+        return showToast('⚠️ Bạn chưa nhập nội dung confession!');
+      }
+
+      const isAnon = document.getElementById('isAnon').checked;
+      const authorName = document.getElementById('authorName').value.trim() || 'Thành viên ẩn danh';
+      const imageUrl = document.getElementById('imgUrl').value.trim();
+
+      state.counter += 1;
+      const cfs = {
+        id: state.counter,
+        content,
+        isAnonymous: isAnon,
+        authorName: isAnon ? 'Người gửi ẩn danh' : authorName,
+        imageUrl,
+        createdAt: Date.now(),
+        replies: []
+      };
+
+      document.getElementById('cfsContent').value = '';
+      document.getElementById('imgUrl').value = '';
+      document.getElementById('charCount').textContent = '0 / 2000';
+
+      if (state.settings.requireReview) {
+        state.pending.unshift(cfs);
+        persist();
+        showToast(`🕵️ Đã gửi Confession #${cfs.id} vào hàng chờ duyệt!`);
+        switchTab('review');
+      } else {
+        state.feed.unshift(cfs);
+        persist();
+        await sendToDiscordWebhook(cfs);
+        showToast(`✅ Đã đăng Confession #${cfs.id}!`);
+        switchTab('feed');
+      }
+    }
+
+    async function approveConfession(id) {
+      const idx = state.pending.findIndex((item) => item.id === id);
+      if (idx === -1) return;
+      const [cfs] = state.pending.splice(idx, 1);
+      state.feed.unshift(cfs);
+      persist();
+      await sendToDiscordWebhook(cfs);
+      showToast(`✅ Đã duyệt Confession #${id}!`);
+    }
+
+    function rejectConfession(id) {
+      state.pending = state.pending.filter((item) => item.id !== id);
+      persist();
+      showToast(`❌ Đã từ chối Confession #${id}.`);
+    }
+
+    function addReply(id, isAnon) {
+      const text = prompt(isAnon ? `Nhập phản hồi ẩn danh cho #${id}:` : `Nhập phản hồi hiện tên cho #${id}:`);
+      if (!text || !text.trim()) return;
+
+      let name = 'Phản hồi ẩn danh';
+      if (!isAnon) {
+        name = prompt('Tên hiển thị của bạn:')?.trim() || 'Thành viên';
+      }
+
+      const cfs = state.feed.find((item) => item.id === id);
+      if (!cfs) return;
+
+      cfs.replies.push({
+        isAnonymous: isAnon,
+        author: name,
+        text: text.trim()
+      });
+      persist();
+      showToast(`💬 Đã gửi phản hồi cho #${id}!`);
+    }
+
+    function saveSettings() {
+      state.settings.requireReview = document.getElementById('requireReview').checked;
+      state.settings.webhookUrl = document.getElementById('webhookUrl').value.trim();
+      persist();
+      showToast('💾 Đã lưu cài đặt!');
+    }
+
+    function clearAllData() {
+      if (!confirm('Xóa toàn bộ confession đang lưu trên trình duyệt này?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      document.getElementById('totalCount').textContent = state.counter;
+      document.getElementById('feedBadge').textContent = state.feed.length;
+      document.getElementById('reviewBadge').textContent = state.pending.length;
+
+      document.getElementById('requireReview').checked = state.settings.requireReview;
+      document.getElementById('webhookUrl').value = state.settings.webhookUrl || '';
+
+      const feedEl = document.getElementById('feedList');
+      if (state.feed.length === 0) {
+        feedEl.innerHTML = '<p style="color: var(--muted); text-align:center;">Chưa có confession nào được đăng.</p>';
+      } else {
+        feedEl.innerHTML = state.feed.map((cfs) => `
+          <div class="cfs-card ${cfs.isAnonymous ? '' : 'public'}">
+            <div class="cfs-author">${escapeHtml(cfs.authorName)}</div>
+            <div class="cfs-title">💌 Confession #${cfs.id}</div>
+            <div class="cfs-content">${escapeHtml(cfs.content)}</div>
+            ${cfs.imageUrl ? `<img class="cfs-img" src="${escapeHtml(cfs.imageUrl)}" alt="ảnh đính kèm" />` : ''}
+            <div class="cfs-footer">
+              <span>${new Date(cfs.createdAt).toLocaleString('vi-VN')}</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-gray" style="padding:6px 10px; font-size:12px;" onclick="addReply(${cfs.id}, true)">Trả lời ẩn danh</button>
+                <button class="btn btn-primary" style="padding:6px 10px; font-size:12px;" onclick="addReply(${cfs.id}, false)">Trả lời hiện tên</button>
+              </div>
+            </div>
+            ${cfs.replies.length ? `
+              <div class="replies">
+                ${cfs.replies.map((r) => `
+                  <div class="reply-item ${r.isAnonymous ? '' : 'pub'}">
+                    <div class="reply-meta">${escapeHtml(r.author)}</div>
+                    <div>${escapeHtml(r.text)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+
+      const reviewEl = document.getElementById('reviewList');
+      if (state.pending.length === 0) {
+        reviewEl.innerHTML = '<p style="color: var(--muted); text-align:center;">Không có confession nào đang chờ duyệt.</p>';
+      } else {
+        reviewEl.innerHTML = state.pending.map((cfs) => `
+          <div class="cfs-card review">
+            <div class="cfs-author">${cfs.isAnonymous ? 'Ẩn danh' : 'Hiện tên'} • ${escapeHtml(cfs.authorName)}</div>
+            <div class="cfs-title">🕵️ Duyệt Confession #${cfs.id}</div>
+            <div class="cfs-content">${escapeHtml(cfs.content)}</div>
+            ${cfs.imageUrl ? `<img class="cfs-img" src="${escapeHtml(cfs.imageUrl)}" alt="ảnh đính kèm" />` : ''}
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button class="btn btn-green" onclick="approveConfession(${cfs.id})">Duyệt</button>
+              <button class="btn btn-red" onclick="rejectConfession(${cfs.id})">Từ chối</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
